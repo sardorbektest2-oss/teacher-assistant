@@ -145,3 +145,11 @@ Dashboard JS/CSS lint'i (ixtiyoriy, Node.js kerak): `uv run poe lint-web`.
 
 [MIT](LICENSE) — kodni bemalol işlatiş, özgartiriş va tarqatiş mumkin; mualliflik yozuvi saqlanişi kerak.
 Uçinçi tomon kutubxonalari öz litsenziyalarida: [ASSETS.md](ASSETS.md), [THIRD_PARTY.md](THIRD_PARTY.md).
+
+
+
+
+===============
+Prompts
+
+Men Promt Engineer ustozman, menga AI assistan kerak. AI assiatant  dars vaqtida öquvçilarga men aytgan mavzu yuzasidan savol berib, javoblarini baholaşi kerak. Öquvşilarni statistikasini  dashboardda köra olay. Telegram bot işlating. Openrouter API işlating. Default ai qwen 3.8 27B. Misol; 'Öquvçilarga Prompt Engineeringdan 3 tadan oson savol bering' desam qila olişi kerak.  Bu birinçi bosqiç keyingi qismlarni nimalar yaxşilanişini keyingi bosqiçda aytaman.
