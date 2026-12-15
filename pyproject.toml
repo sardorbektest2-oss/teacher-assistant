@@ -36,6 +36,7 @@ types = { cmd = "mypy", help = "Type check (strict)" }
 boundaries = { cmd = "lint-imports", help = "Check module layers and boundaries" }
 deadcode = { cmd = "vulture", help = "Find dead code" }
 audit = { cmd = "pip-audit --skip-editable", help = "Audit dependencies for known vulnerabilities" }
+smoke-ai = { cmd = "python -m scripts.smoke_ai", help = "One real OpenRouter call chain (~$0.001) to check Uzbek output quality" }
 lint = { sequence = ["ruff check .", "ruff format --check ."], default_item_type = "cmd", help = "Lint and format check" }
 format = { sequence = ["ruff format .", "ruff check --fix ."], default_item_type = "cmd", help = "Auto-format and fix" }
 lint-web = { shell = "npx --yes @biomejs/biome@2.6.11 check app/web/static", help = "Lint dashboard JS/CSS (needs Node.js; optional)" }
@@ -72,7 +73,7 @@ max-complexity = 10
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["app", "tests", "migrations"]
+files = ["app", "tests", "migrations", "scripts"]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]

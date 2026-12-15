@@ -1,0 +1,1 @@
+"""Qöl bilan işlatiladigan skriptlar."""

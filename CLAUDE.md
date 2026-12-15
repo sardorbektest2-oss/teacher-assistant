@@ -24,6 +24,9 @@ httpx, pydantic-settings. Dashboard: static HTML/CSS/JS in `app/web/` — no Nod
 - `uv run poe lint` / `uv run poe format`
 - `uv run poe check` — lint, mypy, import-linter, vulture, tests (must pass before a commit)
 - `uv run poe migrate` — apply migrations; new migration: `uv run alembic revision --autogenerate -m "<msg>"`
+- `uv run poe smoke-ai` — real OpenRouter call chain (~$0.001, needs `.env`; ask the user first)
+- `uv run poe lint-web` — Biome for `app/web/static` (optional, needs Node.js)
+- `uv run poe audit` — pip-audit
 
 ## Layout
 
@@ -34,8 +37,8 @@ httpx, pydantic-settings. Dashboard: static HTML/CSS/JS in `app/web/` — no Nod
 - `app/quizzes/` — command parsing, question generation, delivery, grading, closing
 - `app/stats/` — dashboard read API
 - `app/bot/` — dispatcher wiring only
-- `app/web/` — dashboard page and static files
-- `migrations/`, `tests/<feature>/`
+- `app/web/` — dashboard page, `static/css/*.css`, `static/js/` (vanilla ES modules, no build)
+- `migrations/`, `tests/<feature>/`, `scripts/smoke_ai.py`, `vulture_whitelist.py` (framework-read names)
 
 Layers (import-linter): `main` → `bot` → `stats` → `quizzes` → `students` → `llm` → `core`.
 Features use each other only through their package `__init__.py`.
@@ -48,8 +51,10 @@ Features use each other only through their package `__init__.py`.
 - All AI output shown to users goes through `core.uzbek.to_new_alphabet`; search compares `normalize_uz` values.
 - Student answers are untrusted: they go inside the delimited block of the grading prompt, never into the system prompt.
 - Tests never call OpenRouter or Telegram: use `tests/fakes.py` (httpx `MockTransport`, fake aiogram session).
-- Dashboard UI follows the user's global `frontend.md` style ("Çuqur moviy").
+- Dashboard UI follows the user's global `frontend.md` style ("Çuqur moviy"); build DOM with `h()`/`fill()`
+  from `static/js/ui.js` (textContent only, never `innerHTML` with data). CDN scripts keep a pinned version + SRI.
+- No demo data in the project; visual checks use a scratch DB outside the repo.
 
 ## Skills
 
-None installed (project ops notes: `.claude/skills/teacher-assistant-ops/`).
+- `teacher-assistant-ops` (local, `.claude/skills/teacher-assistant-ops/`) — run, migrate, verify, recover.
