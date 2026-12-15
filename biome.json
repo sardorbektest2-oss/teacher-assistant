@@ -1,0 +1,16 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "files": { "includes": ["app/web/static/**"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "recommended": true,
+      "complexity": {
+        "useMaxParams": { "level": "error", "options": { "max": 4 } },
+        "noExcessiveLinesPerFunction": { "level": "error", "options": { "maxLines": 50 } },
+        "noExcessiveCognitiveComplexity": "error"
+      },
+      "nursery": {}
+    }
+  }
+}

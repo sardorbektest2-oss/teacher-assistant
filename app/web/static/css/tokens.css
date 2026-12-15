@@ -1,0 +1,121 @@
+/* "Çuqur moviy" tema — ranglar faqat şu tokenlarda */
+:root {
+  --bg: #060e22;
+  --bg-glow: radial-gradient(1100px 520px at 75% -12%, rgba(59, 130, 246, 0.2), transparent 60%);
+  --sidebar: rgba(8, 18, 44, 0.72);
+  --sidebar-text: #8ea3cc;
+  --nav-active-bg: rgba(59, 130, 246, 0.16);
+  --nav-active-text: #eef3ff;
+  --nav-indicator: #60a5fa;
+  --surface: #0c1a38;
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+  --border: rgba(140, 170, 255, 0.14);
+  --border-strong: #5370a6;
+  --border-hover: rgba(96, 165, 250, 0.5);
+  --text: #eef3ff;
+  --text-muted: #8ea3cc;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --link: #60a5fa;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #f87171;
+  --danger-fill: #dc2626;
+  --tooltip-bg: #0a1630;
+  --field: rgba(6, 14, 34, 0.55);
+  --scrim: rgba(3, 8, 20, 0.62);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -16px rgba(0, 0, 0, 0.75);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 44px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(96, 165, 250, 0.35);
+  --shadow-accent: 0 8px 24px -8px rgba(59, 130, 246, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(140, 170, 255, 0.16);
+  --cat-water: #22d3ee;
+  --cat-light: #facc15;
+  --cat-energy: #a78bfa;
+  --cat-plant: #a3e635;
+  --series-1: #3b82f6;
+  --series-2: #ea580c;
+  --series-3: #0d9488;
+  --grid: rgba(140, 170, 255, 0.08);
+  --ease: cubic-bezier(0.3, 1.4, 0.6, 1);
+  --t: 250ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-glow), var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font:
+    400 14px / 1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 16px;
+}
+h3 {
+  font-size: 14px;
+}
+a {
+  color: var(--link);
+}
+.muted {
+  color: var(--text-muted);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+svg.lucide {
+  stroke-width: 2;
+  flex: none;
+}
+.i16 {
+  width: 16px;
+  height: 16px;
+}
+.i20 {
+  width: 20px;
+  height: 20px;
+}
+.i24 {
+  width: 24px;
+  height: 24px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}

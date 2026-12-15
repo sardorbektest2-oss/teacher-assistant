@@ -5,10 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="build-id" content="13d91644543e25221863d4cf9b62250e">
   <title>Teacher Assistant</title>
-  <link rel="stylesheet" href="/static/app.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/controls.css">
+  <link rel="stylesheet" href="/static/css/content.css">
+  <link rel="stylesheet" href="/static/css/overlays.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"
+          integrity="sha256-PyiPTyaILCa1iTH7WGqbTzA3C13jjWncAFsL0FsI4RM=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.84.0/dist/umd/lucide.min.js"
+          integrity="sha256-rCcHE6oyNYJIv6K3ulBld/f2cPIsAj8QdEsZzP60Z9s=" crossorigin="anonymous"></script>
+  <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
-  <main id="app">Yuklanmoqda…</main>
-  <script type="module" src="/static/js/main.js"></script>
+  <nav class="rail" aria-label="Asosiy menyu">
+    <div class="logo" aria-hidden="true"><i data-lucide="graduation-cap" class="i24"></i></div>
+    <a class="nav-item" href="#overview" data-section="overview"><i data-lucide="layout-dashboard" class="i20" aria-hidden="true"></i>Umumiy</a>
+    <a class="nav-item" href="#students" data-section="students"><i data-lucide="users" class="i20" aria-hidden="true"></i>Öquvçilar</a>
+    <a class="nav-item" href="#sessions" data-section="sessions"><i data-lucide="clipboard-list" class="i20" aria-hidden="true"></i>Sessiyalar</a>
+    <a class="nav-item" href="#settings" data-section="settings"><i data-lucide="settings" class="i20" aria-hidden="true"></i>Sozlamalar</a>
+    <div class="avatar" title="Ustoz" aria-label="Ustoz">U</div>
+  </nav>
+  <header class="topbar">
+    <div class="logo" aria-hidden="true"><i data-lucide="graduation-cap" class="i20"></i></div>
+    <label class="sr-only" for="mobile-nav">Bölim</label>
+    <select id="mobile-nav" class="field">
+      <option value="overview">Umumiy</option>
+      <option value="students">Öquvçilar</option>
+      <option value="sessions">Sessiyalar</option>
+      <option value="settings">Sozlamalar</option>
+    </select>
+  </header>
+  <main class="main">
+    <div id="banner"></div>
+    <div id="page" aria-live="polite"></div>
+  </main>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <noscript>Dashboard uçun JavaScript yoqilgan bölişi kerak.</noscript>
 </body>
 </html>

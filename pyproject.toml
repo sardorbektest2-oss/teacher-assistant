@@ -38,6 +38,7 @@ deadcode = { cmd = "vulture", help = "Find dead code" }
 audit = { cmd = "pip-audit --skip-editable", help = "Audit dependencies for known vulnerabilities" }
 lint = { sequence = ["ruff check .", "ruff format --check ."], default_item_type = "cmd", help = "Lint and format check" }
 format = { sequence = ["ruff format .", "ruff check --fix ."], default_item_type = "cmd", help = "Auto-format and fix" }
+lint-web = { cmd = "npx --yes @biomejs/biome@2.6.11 check app/web/static", help = "Lint dashboard JS/CSS (needs Node.js; optional)" }
 check = { sequence = ["lint", "types", "boundaries", "deadcode", "test"], help = "Everything: lint, types, boundaries, dead code, tests" }
 
 [tool.ruff]
