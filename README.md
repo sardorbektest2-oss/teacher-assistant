@@ -140,3 +140,8 @@ Dashboard JS/CSS lint'i (ixtiyoriy, Node.js kerak): `uv run poe lint-web`.
 | Dashboard'da "Telegram bot işlamayapti" | Token notöğri — @BotFather'dan qayta nusxalang |
 | Bot "AI hozir javob bermadi" deydi | OpenRouter kaliti yoki balansini tekşiring: `uv run poe smoke-ai` |
 | "address already in use" | 8000-port band: `.env` ga `PORT=8010` yozing |
+
+## Litsenziya
+
+[MIT](LICENSE) — kodni bemalol işlatiş, özgartiriş va tarqatiş mumkin; mualliflik yozuvi saqlanişi kerak.
+Uçinçi tomon kutubxonalari öz litsenziyalarida: [ASSETS.md](ASSETS.md), [THIRD_PARTY.md](THIRD_PARTY.md).
