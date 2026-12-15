@@ -1,0 +1,25 @@
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+dist/
+build/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+CLAUDE.local.md
+
+# SQLite ma'lumotlar bazasi (lokal)
+data/

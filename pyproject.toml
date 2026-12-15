@@ -1,0 +1,121 @@
+[project]
+name = "teacher-assistant"
+version = "0.1.0"
+description = "Telegram AI assistant that quizzes students on a topic, grades their answers and shows stats on a local dashboard."
+authors = [{ name = "Sardorbek" }]
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.34.0",
+    "aiosqlite>=0.22.1",
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.168.1",
+    "httpx>=0.29.0",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pip-audit>=2.10.1",
+    "poethepoet>=0.49.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+    "vulture>=2.16",
+]
+
+# --- Agent-ready buyruqlar: `uv run poe <nom>` ---
+[tool.poe.tasks]
+start = { cmd = "python -m app", help = "Run migrations, the Telegram bot and the dashboard" }
+dev = { cmd = "python -m app --reload", help = "Same as start, with auto-reload" }
+migrate = { cmd = "alembic upgrade head", help = "Apply database migrations" }
+test = { cmd = "pytest", help = "Run tests" }
+types = { cmd = "mypy", help = "Type check (strict)" }
+boundaries = { cmd = "lint-imports", help = "Check module layers and boundaries" }
+deadcode = { cmd = "vulture", help = "Find dead code" }
+audit = { cmd = "pip-audit --skip-editable", help = "Audit dependencies for known vulnerabilities" }
+lint = { sequence = ["ruff check .", "ruff format --check ."], default_item_type = "cmd", help = "Lint and format check" }
+format = { sequence = ["ruff format .", "ruff check --fix ."], default_item_type = "cmd", help = "Auto-format and fix" }
+check = { sequence = ["lint", "types", "boundaries", "deadcode", "test"], help = "Everything: lint, types, boundaries, dead code, tests" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "B", "UP", "S", "SIM", "RUF", "ASYNC", "PT", "C90",
+    "PLR0913", "PLR0915", "PLR1702",
+]
+# PLR1702 preview qoidasi — faqat aniq tanlangan preview qoidalari yoqiladi
+preview = true
+explicit-preview-rules = true
+# Özbek matnlarida apostrof variantlari (‘ ʻ `) ataylab işlatiladi
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.pylint]
+max-args = 4
+max-statements = 50
+max-nested-blocks = 3
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "tests", "migrations"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.vulture]
+paths = ["app", "tests"]
+min_confidence = 60
+ignore_decorators = ["@router.*", "@*.router.*", "@*.get", "@*.post", "@*.patch", "@*.delete", "@pytest.fixture", "@field_validator", "@model_validator", "@*.on_event"]
+ignore_names = ["model_config", "anyio_backend", "__tablename__", "__table_args__"]
+
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+name = "Layers: entry points -> features -> adapters -> core"
+type = "layers"
+layers = [
+    "app.main",
+    "app.bot",
+    "app.stats",
+    "app.quizzes",
+    "app.students",
+    "app.llm",
+    "app.core",
+]
+
+[[tool.importlinter.contracts]]
+name = "Quizzes use students only through its public API"
+type = "forbidden"
+source_modules = ["app.quizzes"]
+forbidden_modules = ["app.students.*"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Stats use other features only through their public API"
+type = "forbidden"
+source_modules = ["app.stats"]
+forbidden_modules = ["app.students.*", "app.quizzes.*", "app.llm.*"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Bot wiring uses features only through their public API"
+type = "forbidden"
+source_modules = ["app.bot", "app.main"]
+forbidden_modules = ["app.students.*", "app.quizzes.*", "app.stats.*", "app.llm.*"]
+allow_indirect_imports = true
