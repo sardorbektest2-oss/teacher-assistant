@@ -56,7 +56,9 @@ explicit-preview-rules = true
 ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106"]
+# Testlarda: assert, test qiymatlari, fixture injection (köp parametr), aiogram imzosi (timeout)
+"tests/**" = ["S101", "S104", "S105", "S106", "PLR0913", "ASYNC109"]
+"vulture_whitelist.py" = ["B018"]
 
 [tool.ruff.lint.pylint]
 max-args = 4
@@ -78,10 +80,15 @@ pythonpath = ["."]
 addopts = "-q"
 
 [tool.vulture]
-paths = ["app", "tests"]
+paths = ["app", "tests", "vulture_whitelist.py"]
 min_confidence = 60
 ignore_decorators = ["@router.*", "@*.router.*", "@*.get", "@*.post", "@*.patch", "@*.delete", "@pytest.fixture", "@field_validator", "@model_validator", "@*.on_event"]
-ignore_names = ["model_config", "anyio_backend", "__tablename__", "__table_args__"]
+# Framework çaqiradigan nomlar (SQLAlchemy TypeDecorator, aiogram BaseSession imzosi, pytest)
+ignore_names = [
+    "model_config", "anyio_backend", "pytestmark", "__tablename__", "__table_args__", "cls", "impl",
+    "cache_ok", "process_bind_param", "process_result_value",
+    "make_request", "stream_content", "timeout", "chunk_size", "raise_for_status",
+]
 
 [tool.importlinter]
 root_package = "app"
